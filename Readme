@@ -1,0 +1,72 @@
+🧵 AirJetMate – Ceramic Insert Inspection Tool
+
+AirJetMate is a web-based inspection system developed to evaluate ceramic inserts used in industrial air-based intermingling processes.
+It uses classical computer vision (OpenCV) to automatically measure geometric features and classify inserts as GOOD or BAD.
+
+📌 Project Overview
+
+Yarn is produced through an intermingling process using compressed air systems. A key component in this process is a precision ceramic insert, which directly influences airflow behavior and yarn quality.
+This project automates the inspection of these inserts using image processing, reducing manual measurement effort and improving consistency.
+
+🚀 Features
+
+📸 Upload image of ceramic insert
+
+🔍 Automatic detection of insert and central hole
+
+📏 Measurement of: Major diameter, Minor diameter
+
+📐 Conversion from pixels to real-world units (mm)
+
+🧠 Intelligent classification: GOOD / BAD
+
+🔄 Support for multiple insert types (e.g., P212, P213)
+
+🖼️ Visual output with annotated measurements
+
+🧠 Methodology
+
+The system follows a classical computer vision pipeline:
+
+Preprocessing
+Grayscale conversion
+Gaussian blur
+Otsu thresholding (automatic segmentation)
+Contour Detection
+Detect outer ceramic boundary
+Extract region of interest (ROI)
+Feature Extraction
+Identify central hole via centroid proximity
+
+Compute:
+Maximum pairwise distance → Major diameter
+Orthogonal projection → Minor diameter
+
+Scaling
+Convert pixel measurements to millimeters using known dimensions
+
+Classification
+Compare against predefined tolerance thresholds
+
+🖥️ Tech Stack
+
+Python
+OpenCV
+NumPy
+SciPy
+Gradio (UI)
+Hugging Face Spaces (deployment)
+
+📂 Project Structure
+AirJetMate/
+│
+├── app.py              # Main Gradio application
+├── requirements.txt   # Dependencies
+├── README.md          # Project documentation
+
+📈 Future Improvements
+
+Support for additional insert types
+Improved robustness under varying lighting conditions
+Integration with live camera feed
+Automated reporting/logging system
